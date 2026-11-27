@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manipulador de Strings Online: Maiúsculas, Minúsculas, Trim e Contador de Caracteres</title>
+  <meta name="description" content="Ferramenta grátis para converter texto em MAIÚSCULAS ou minúsculas, aplicar trim, remover espaços e contar caracteres, palavras e linhas. Funciona no navegador, sem enviar seu texto para lugar nenhum.">
+  <meta name="theme-color" content="#4338ca">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Manipulador de Strings Online">
+  <meta property="og:description" content="Converta, limpe e conte seu texto em segundos, direto no navegador.">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Manipulador de Strings",
+    "description": "Converta texto para maiúsculas ou minúsculas, aplique trim, remova espaços e conte caracteres, palavras e linhas.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "pt-BR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+    "featureList": [
+      "Converter texto para maiúsculas",
+      "Converter texto para minúsculas",
+      "Primeira letra maiúscula",
+      "Trim",
+      "Remover espaços extras",
+      "Remover todos os espaços",
+      "Remover quebras de linha",
+      "Contador de caracteres, palavras e linhas"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#ferramenta">Pular para a ferramenta</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-logo" aria-hidden="true">Aa</span>
+        <span class="brand-name">Manipulador de Strings</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#ferramenta">Ferramenta</a></li>
+          <li><a href="#como-usar">Como usar</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container layout">
+
+    <section id="ferramenta" class="tool card" aria-labelledby="titulo-ferramenta">
+      <h1 id="titulo-ferramenta">Manipulador de strings online</h1>
+      <p class="tool-lead">Cole o texto, clique na transformação e copie o resultado. Tudo acontece no seu navegador.</p>
+
+      <label class="field-label" for="texto">Seu texto</label>
+      <textarea
+        id="texto"
+        class="text-input"
+        rows="9"
+        placeholder="Digite ou cole seu texto aqui..."
+        spellcheck="false"
+        autocomplete="off"></textarea>
+
+      <dl class="stats" aria-label="Contagem do texto">
+        <div class="stat">
+          <dt>Caracteres</dt>
+          <dd id="stat-caracteres">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Sem espaços</dt>
+          <dd id="stat-sem-espacos">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Palavras</dt>
+          <dd id="stat-palavras">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Linhas</dt>
+          <dd id="stat-linhas">0</dd>
+        </div>
+      </dl>
+
+      <h2 class="group-title" id="titulo-transformacoes">Transformar</h2>
+      <div class="actions" role="group" aria-labelledby="titulo-transformacoes">
+        <button type="button" class="btn" data-acao="maiusculas">MAIÚSCULAS</button>
+        <button type="button" class="btn" data-acao="minusculas">minúsculas</button>
+        <button type="button" class="btn" data-acao="titulo">Primeira Letra Maiúscula</button>
+        <button type="button" class="btn" data-acao="frase">Tipo frase</button>
+        <button type="button" class="btn" data-acao="trim">Trim (início e fim)</button>
+        <button type="button" class="btn" data-acao="espacos-extras">Remover espaços extras</button>
+        <button type="button" class="btn" data-acao="sem-espacos">Remover todos os espaços</button>
+        <button type="button" class="btn" data-acao="sem-quebras">Remover quebras de linha</button>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="btn-copiar">Copiar texto</button>
+        <button type="button" class="btn" id="btn-desfazer" disabled>Desfazer</button>
+        <button type="button" class="btn" id="btn-baixar">Baixar .txt</button>
+        <button type="button" class="btn btn-danger" id="btn-limpar">Limpar</button>
+      </div>
+
+      <p id="aviso" class="toast" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="ad-slot" aria-label="Publicidade">
+      <span class="ad-label">Publicidade</span>
+      <div class="ad-box">
+        <span class="ad-placeholder">Espaço para anúncio<br>300 × 250</span>
+      </div>
+    </aside>
+
+    <section class="content card" aria-labelledby="como-usar">
+      <h2 id="como-usar">Como usar</h2>
+      <ol class="steps">
+        <li>Cole ou digite o texto na caixa acima.</li>
+        <li>Veja a contagem de caracteres, palavras e linhas mudar na hora.</li>
+        <li>Clique na transformação desejada. Dá para aplicar várias em sequência.</li>
+        <li>Clique em <strong>Copiar texto</strong> (ou <strong>Baixar .txt</strong>) para levar o resultado.</li>
+      </ol>
+      <p class="tip">
+        <strong>Dica:</strong> selecione só um trecho antes de clicar para transformar apenas aquela parte.
+        Se errar, use <strong>Desfazer</strong>.
+      </p>
+
+      <h2 id="funcoes">O que cada função faz</h2>
+      <p class="legend"><code>␣</code> representa um espaço e <code>↵</code> uma quebra de linha.</p>
+      <div class="table-wrap">
+        <table class="fn-table">
+          <thead>
+            <tr>
+              <th scope="col">Função</th>
+              <th scope="col">O que faz</th>
+              <th scope="col">Exemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>MAIÚSCULAS</td>
+              <td>Converte todas as letras para maiúsculas, inclusive as acentuadas.</td>
+              <td><code>ação</code> → <code>AÇÃO</code></td>
+            </tr>
+            <tr>
+              <td>minúsculas</td>
+              <td>Converte todas as letras para minúsculas.</td>
+              <td><code>OLÁ Mundo</code> → <code>olá mundo</code></td>
+            </tr>
+            <tr>
+              <td>Primeira Letra Maiúscula</td>
+              <td>Deixa a inicial de cada palavra maiúscula. Conectivos como “de”, “da” e “e” ficam minúsculos.</td>
+              <td><code>JOÃO DA SILVA</code> → <code>João da Silva</code></td>
+            </tr>
+            <tr>
+              <td>Tipo frase</td>
+              <td>Deixa maiúscula só a primeira letra de cada frase.</td>
+              <td><code>OI. TUDO BEM?</code> → <code>Oi. Tudo bem?</code></td>
+            </tr>
+            <tr>
+              <td>Trim</td>
+              <td>Remove os espaços do começo e do fim do texto e de cada linha.</td>
+              <td><code>␣␣olá␣␣</code> → <code>olá</code></td>
+            </tr>
+            <tr>
+              <td>Remover espaços extras</td>
+              <td>Troca espaços repetidos por um só, aplica o trim e junta linhas em branco repetidas.</td>
+              <td><code>olá␣␣␣␣mundo</code> → <code>olá␣mundo</code></td>
+            </tr>
+            <tr>
+              <td>Remover todos os espaços</td>
+              <td>Apaga todos os espaços e tabulações. As quebras de linha continuam.</td>
+              <td><code>123␣456␣789</code> → <code>123456789</code></td>
+            </tr>
+            <tr>
+              <td>Remover quebras de linha</td>
+              <td>Junta todas as linhas em um único parágrafo.</td>
+              <td><code>linha 1↵linha 2</code> → <code>linha 1 linha 2</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="duvidas">Perguntas frequentes</h2>
+      <details>
+        <summary>Meu texto é enviado para algum servidor?</summary>
+        <p>Não. Todo o processamento é feito em JavaScript no seu próprio navegador. O texto não é enviado, armazenado nem compartilhado. Ao fechar a página, ele some.</p>
+      </details>
+      <details>
+        <summary>Como contar quantos caracteres tem um texto?</summary>
+        <p>Basta colar o texto na caixa. O contador mostra caracteres com e sem espaços, palavras e linhas em tempo real. É útil para respeitar limites de redes sociais, formulários, títulos e meta descriptions.</p>
+      </details>
+      <details>
+        <summary>Qual a diferença entre “Trim” e “Remover espaços extras”?</summary>
+        <p>O trim só remove espaços das pontas (começo e fim de cada linha). “Remover espaços extras” faz isso e também transforma vários espaços seguidos no meio do texto em um só.</p>
+      </details>
+      <details>
+        <summary>Espaços e quebras de linha contam como caracteres?</summary>
+        <p>Em “Caracteres”, sim. Em “Sem espaços”, espaços, tabulações e quebras de linha são ignorados.</p>
+      </details>
+      <details>
+        <summary>Funciona com acentos e emojis?</summary>
+        <p>Sim. As conversões respeitam o português (á, ç, ã…) e cada emoji conta como um caractere.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="ano">2026</span> Manipulador de Strings · Seu texto nunca sai do seu navegador.</p>
+      <p>Desenvolvido por <a href="https://thiagomazzaroli.github.io/Site_Pessoal_Web1/" target="_blank" rel="noopener author">Thiago Mazzaroli</a></p>
+    </div>
+  </footer>
+
+  <script src="js/string-utils.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
