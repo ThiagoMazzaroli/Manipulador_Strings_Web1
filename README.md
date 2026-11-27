@@ -13,9 +13,9 @@ Quem pesquisa no Google algo como "converter texto para maiúsculas", "contador 
 - Contagem de caracteres (com e sem espaços), palavras e linhas em tempo real
 - Copiar, desfazer, baixar .txt e limpar
 
-## Como rodar
+## Acesse
 
-Abra o `index.html` no navegador.
+https://thiagomazzaroli.github.io/Manipulador_Strings_Web1/
 
 ## Estrutura
 
